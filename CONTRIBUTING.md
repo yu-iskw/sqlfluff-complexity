@@ -33,6 +33,9 @@ make scan-vulnerabilities # Trivy, OSV-Scanner, and Grype
 make codeql               # Local CodeQL analysis
 ```
 
+Run Nox and the `make test` targets from a Python 3.11 or newer development environment.
+Nox still creates and runs the Python 3.10 test session in its own environment.
+
 Useful direct Nox commands:
 
 ```bash
