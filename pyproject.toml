@@ -94,7 +94,7 @@ markers = [
 dbt = ["dbt-duckdb>=1.10.1", "sqlfluff-templater-dbt>=4.0.0,<5.0.0"]
 dev = [
   "xenon>=0.9.3",
-  "nox>=2026.4.10",
+  "nox>=2026.4.10; python_full_version >= '3.11'",
   "pytest>=8.3.5",
   "pytest-cov>=6.0",
   "bandit>=1.8.3",
@@ -106,14 +106,10 @@ dev = [
   "ssort>=0.16.0",
 ]
 
-# filelock advisories through 4.3.0 are fixed only in releases that require
-# Python >= 3.11. On 3.10, 3.29.7 is the newest 3.x line that does not add
-# the extra advisories introduced in 3.30+.
+# Nox's filelock dependency needs Python 3.11+ for the security fixes.
+# Nox can still launch the Python 3.10 test session from a newer interpreter.
 [tool.uv]
-constraint-dependencies = [
-  "filelock>=4.3.0; python_version >= '3.11'",
-  "filelock>=3.29.7,<3.30; python_version < '3.11'",
-]
+constraint-dependencies = ["filelock>=4.3.0"]
 
 [tool.pyright]
 include = ["src"]
