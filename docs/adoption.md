@@ -148,3 +148,10 @@ The narrative in [docs/assets/medium.md](assets/medium.md) matches the README po
 
 - [Rules reference](rules.md) for `CPX_C108` and `CPX_C109`
 - [Reporting](reporting.md) for SARIF and JSON semantics
+
+## Guard against regressions
+
+Capture a reviewed baseline for the selected model roots. Start with advisory
+diffs and review incomplete evidence before enabling a progressive gate.
+See [change analysis in CI](change.md#ci) for a local Git example and
+[baseline review](change-snapshots.md) for artifact refresh guidance.
