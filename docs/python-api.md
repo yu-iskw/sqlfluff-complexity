@@ -8,7 +8,7 @@ Programmatic access to **sqlfluff-complexity** from Python (agent skills, CI glu
 
 The `sqlfluff-complexity` CLI may gain additional subcommands over time. Each subcommand can expose a matching Python surface (usually a dedicated module or a small set of functions) with the same semantics as the command line.
 
-**Today**, the documented stable programmatic surface for CLI parity is **[`sqlfluff_complexity.report`](#report-command)** (including helpers such as `load_fluff_config` and `validate_cpx_plugin_config` that align with `report`, `config-check`, and config loading). The CLI remains a thin wrapper around those implementations for the `report` flow.
+Use `sqlfluff_complexity.report` for reporting and `sqlfluff_complexity.change.api` for [change analysis](change.md#python-api).
 
 **Going forward**, new subcommands will get their own sections on this page (or linked pages) and their own stable import paths. Do not assume every future API will live under `sqlfluff_complexity.report`; prefer the section headings here and `__all__` on each documented module.
 

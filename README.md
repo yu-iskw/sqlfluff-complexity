@@ -9,6 +9,9 @@ an aggregate weighted complexity score. The same metric engine also powers a com
 `sqlfluff-complexity report` command for non-blocking console, JSON, SARIF, and standalone
 HTML reports.
 
+Use [baseline and diff](docs/change.md) to compare saved reports or local Git revisions,
+review SQL structure changes and enforce an optional progressive score budget.
+
 ## Who It Is For
 
 - Analytics engineers who want dbt models to stay small enough to review.
