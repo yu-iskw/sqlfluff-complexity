@@ -332,7 +332,17 @@ def _policy_for_path(config: FluffConfig, path: Path) -> ComplexityPolicy:
     return resolve_policy(base_policy, raw_overrides, str(path))
 
 
-def _analyze_path(path: Path, linter: Linter, config: FluffConfig) -> ReportEntry:
+def analyze_with_policy(
+    path: Path,
+    policy_path: Path,
+    config: FluffConfig,
+) -> tuple[ReportEntry, ComplexityPolicy, dict[str, int]]:
+    """Report one file using its repository-relative path for CPX overrides."""
+    entry = _analyze_path(path, Linter(config=config), config, policy_path=policy_path)
+    return entry, _policy_for_path(config, policy_path), _weights_from_config(config)
+
+
+def _analyze_path(path: Path, linter: Linter, config: FluffConfig, *, policy_path: Path | None = None) -> ReportEntry:
     try:
         sql = path.read_text(encoding="utf-8")
     except OSError as exc:
@@ -357,7 +367,7 @@ def _analyze_path(path: Path, linter: Linter, config: FluffConfig) -> ReportEntr
 
     analysis = analyze_segment_tree(parsed.tree)
     metrics = analysis.metrics
-    policy = _policy_for_path(config, path)
+    policy = _policy_for_path(config, policy_path or path)
     score = metrics.score(_weights_from_config(config))
     findings = _findings_for_file(
         path=path,
